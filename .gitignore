@@ -1,0 +1,4 @@
+.DS_Store
+.translation_cache_en_zh.json
+__pycache__/
+*.pyc

@@ -2871,7 +2871,7 @@ opengate.Simulation.visu_type
 
 **中文：Qt**
 
-![image](figures/visu_qt.png)
+![image](../figures/visu_qt.png)
 
 If you set <span class="title-ref">visu_type='qt'</span>, you can customize the Geant4 visualization commands with
 
@@ -2900,7 +2900,7 @@ opengate.Simulation.visu_commands
 
 **中文：VRML**
 
-![image](figures/visu_vrml.png)
+![image](../figures/visu_vrml.png)
 
 You can choose VRML visualization with `sim.visu_type = "vrml"`. Opengate uses `pyvista` for the GUI, so you need to install it with:
 
@@ -2923,7 +2923,7 @@ If you want to personalize the `pyvista` GUI, you can set `sim.visu_type = "vrml
 
 **中文：GDML**
 
-![image](figures/visu_gdml.png)
+![image](../figures/visu_gdml.png)
 
 With GDML visualization, you can only view the geometry, not the paths of the particles. It is enabled with `sim.visu_type = "gdml"`. GDML visualization needs to be enabled in Geant4 with `GEANT4_USE_GDML=ON` during the compilation, but you need to have `xerces-c` available on your computer (install it with yum, brew, or apt-get, ...).
 
@@ -3869,7 +3869,7 @@ Like any image, the output dose map will have an origin, spacing and orientation
 
 > 中文：与任何图像一样，输出剂量图将具有原点、间距和方向。默认情况下，它将考虑其所附加的volume的坐标系，因此位于图像volume的中心。用户可以使用DoseActor的选项<span class="title-ref">output_origin</span>手动更改输出原点。或者，如果选项<span class="title-ref">img_coord_system</span>设置为<span class="title-ref">True</span>，最终输出原点将根据DoseActor所附加的图像自动计算。该选项调用函数<span class="title-ref">get_origin_wrt_images_g4_position</span>来计算原点。
 
-![image](figures/image_coord_system.png)
+![image](../figures/image_coord_system.png)
 
 Several tests depict the usage of DoseActor: test008, test009, test021, test035, etc. The following would translate and rotate the scored image:
 
@@ -4164,7 +4164,7 @@ The user can refer to [test087_beam_quality_actor_rbe_mMKM](https://github.com/O
 
 > 中文：用户可以参考[test087_beam_quality_actor_rbe_mMKM](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/actors/test087_beam_quality_actor_rbe_mMKM_mt.py)作为示例。该测试用例使用<span class="title-ref">mMKM</span>模型和由SURVIVAL生成的z\*\_1D查找表模拟水中准单能碳离子束的中心RBE轮廓（如下图所示）和alpha_mix轮廓（[Manganaro et al., 2018](https://doi.org/10.1088/1361-6560/aab697)）。 “参考”RBE 配置文件使用相同的配置进行模拟，但统计数据更好（1e5 初选）。 “filter”`~.opengate.actors.doseactors.DoseActor.edep`轮廓以任意单位显示，以指示布拉格峰值位置，直到该位置进行评估。
 
-![image](figures/test087-RBE_rbe_test.png)
+![image](../figures/test087-RBE_rbe_test.png)
 
 > [!NOTE]
 > This test case serves as a reference and does not prescribe specific choices or computations of lookup tables. A publication on the validation of `~.opengate.actors.doseactors.RBEActor` is planned.
@@ -4656,7 +4656,7 @@ The actors used to convert some <span class="title-ref">hits</span> to one <span
 
 > 中文：用于将某些 <span class="title-ref">hits</span> 转换为 <span class="title-ref">digi</span> 的 actors 是 <span class="title-ref">DigitizerHitsAdderActor</span> 和 <span class="title-ref">DigitizerReadoutActor</span>（请参阅下一节）。
 
-![image](figures/digitizer_adder_readout.png)
+![image](../figures/digitizer_adder_readout.png)
 
 <a id="reference-参考-17"></a>
 ### Reference
@@ -7230,7 +7230,7 @@ Like all objects, by default, the source is located according to the coordinate 
 
 > 中文：与所有对象一样，默认情况下，source 根据其 attached_to volume 的坐标系定位。例如，如果attached_tovolume是一个盒子，它将是盒子的中心。如果它是体素化的volume（通常是CT图像），它将是该图像的**中心**：此处不考虑图像自己的坐标系（ITK的原点）。如果您想要将体素化活动与具有相同坐标系的 CT 图像对齐，您应该计算正确的平移。这是由函数`opengate.image.get_translation_between_images_center`完成的。请参阅贡献示例`dose_rate.py`。
 
-![image](figures/image_coord_system.png)
+![image](../figures/image_coord_system.png)
 
 <a id="reference-参考-37"></a>
 ## Reference
@@ -7677,14 +7677,14 @@ Also, several command lines tools are provided :
 phid_info ac225
 ```
 
-![image](figures/ac225_info.png)
+![image](../figures/ac225_info.png)
 
 ``` bash
 # plot time activity curve of a radionuclide. Options may by set to adapt the timing
 phid_tac
 ```
 
-![image1](figures/ac225_tac.png)
+![image1](../figures/ac225_tac.png)
 
 ``` bash
 # plot gammas lines from a radionuclide (whatever the time)
@@ -7693,7 +7693,7 @@ phid_atomic_relaxation ac225
 phid_isomeric_transition ac225
 ```
 
-![image2](figures/ac225_gammas.png)
+![image2](../figures/ac225_gammas.png)
 
 <a id="reference-参考-41"></a>
 ## Reference
@@ -8688,7 +8688,7 @@ Fluorescence is a 3 step process: The fluorophore is in an excited state after t
 
 > 中文：荧光是一个 3 步过程：荧光团在吸收外部source（激光、灯）提供的光学光子后处于激发态。激发态的寿命约为 1-10ns，在此期间荧光团与其环境相互作用并最终处于松弛激发态。最后一步是发射能量/波长小于（大于）激发光学光子的荧光光子。
 
-![image](figures/optical_fluorescence.gif)
+![image](../figures/optical_fluorescence.gif)
 
 Gate user needs to provide four parameters/properties to define the fluorescent material: <span class="title-ref">RINDEX</span>, <span class="title-ref">WLSABSLENGTH</span>, <span class="title-ref">WLSCOMPONENT</span> and <span class="title-ref">WLSTIMECONSTANT</span>. The <span class="title-ref">WLSABSLENGTH</span> defines the fluorescence absorption length which is the average distance travelled by a photon before it is absorbed by the fluorophore. This distance could be very small but probably not set to 0 otherwise the photon will be absorbed immediately upon entering the fluorescent volume and fluorescent photon will appear only from the surface. The <span class="title-ref">WLSCOMPONENT</span> describes the emission spectrum of the fluorescent volume by giving the relative strength between different photon energies. Usually these numbers are taken from measurements (i.e. emission spectrum). The <span class="title-ref">WLSTIMECONSTANT</span> defines the time delay between the absorption and re-emission. The WLS process has an absorption spectrum and an emission spectrum. If these overlap then a WLS photon may in turn be absorpted and emitted again. If you do not want that you need to avoid such overlap. The WLS process does not distinguish between "original" photons and WLS photons:
 
@@ -8749,7 +8749,7 @@ In the case of two dielectric materials, the photon can undergo total internal r
 
 **中文：定义表面**
 
-![image](figures/surface-definition.png)
+![image](../figures/surface-definition.png)
 
 The photon travels through the surface between the two volumes Volume1 and Volume2. The surface between Volume1 and Volume2 is NOT the same surface as that between Volume2 and Volume1; the surface definition is directional. When there is optical transport in both directions, two surfaces should be created.
 
@@ -8895,7 +8895,7 @@ The crystal topography is obtained with atomic force microscopy (AFM). From the 
 
 > 中文：晶体形貌通过原子力显微镜 (AFM) 获得。根据AFM数据，通过计算确定反射概率 (1) 和反射方向 (2)，入射角范围为 0° 到 90°。每个LUT都是针对给定的表面和反射器配置计算的。 LUT中的反射概率结合了两种情况：从晶体表面直接反射的光子和传输到反射器表面然后重新进入晶体的光子。反射过程的关键操作如下： 计算入射光子（旧动量）与表面法线之间的角度。反射概率是从第一个LUT中提取的。伯努利测试确定光子是反射还是透射。在反射的情况下，两个角度从反射方向LUT开始编码。
 
-![image](figures/flowchart_lut_model.png)
+![image](../figures/flowchart_lut_model.png)
 
 Old Momentum to New Momentum. The old momentum is the unit vector that describes the incident photon. The reflected/transmitted photon is the New Momentum described by two angles $`\phi`$, $`\theta`$.
 
@@ -8910,7 +8910,7 @@ The UNIFIED model allows the user to control the radiant intensity of the surfac
 
 > 中文：UNIFIED模型允许用户控制表面的辐射强度：镜面波瓣、镜面尖峰、反向散射尖峰（在非常粗糙的表面上增强）和反射率（朗伯分布或漫反射分布）。四个常数的总和被限制为统一。在该模型中，微面法向量遵循由 sigmaalpha ($`\sigma_{\alpha}`$) 定义的高斯分布，以度为单位。该参数定义围绕平均表面法线的微面高斯分布的标准偏差。在完美抛光表面的情况下，G4BoundaryProcess 使用的法线是表面的法线。
 
-![image](figures/reflection_types-and-microfacets.png)
+![image](../figures/reflection_types-and-microfacets.png)
 
 An example of a surface definition looks like:
 
@@ -8955,7 +8955,7 @@ LAMBERTIAN (diffuse) reflection occurs when none of the other three types of ref
 
 > 中文：当其他三种类型的反射都没有发生时，就会发生LAMBERTIAN（漫反射）反射。因此，朗伯反射的概率由一减去其他三个常数之和得出。
 
-![image](figures/reflections_specular_diffuse_spread.gif)
+![image](../figures/reflections_specular_diffuse_spread.gif)
 
 When the photon is refracted, the angle of refraction is calculated from the surface normal (of the average surface for polished and of the micro facet for rough) and the refractive indices of the two media.
 
@@ -9038,7 +9038,7 @@ Method 2 can be used when a user wants to use OptiGAN in a file outside their ma
 
 **中文：Gate 10 OptiGAN模块的工作流程**
 
-![image](figures/optigan_working.png)
+![image](../figures/optigan_working.png)
 
 OptiGAN requires two pieces of input information: the position of gamma interaction in the crystal and the number of optical photons emitted. This information is automatically parsed from the root files when users utilize OptiGAN.
 
@@ -9073,7 +9073,7 @@ ka.filters.append(fe)
 > [!NOTE]
 > 使用kill actor仍然会产生光学光子，但它会在第一步后终止轨道。这种方法为我们提供了所需的信息（发射的光学光子的数量）作为OptiGAN的输入，同时还通过提前终止光子来节省跟踪时间。
 
-![image](figures/kill_actor.png)
+![image](../figures/kill_actor.png)
 
 The analysis of computation time gained by using OptiGAN in GATE 10 is still under investigation by the team at UC Davis.
 
@@ -9393,7 +9393,7 @@ The rotation should be adapted according to your need. The order of the 6 sphere
 
 > 中文：旋转应根据您的需要进行调整。 6 个球体的顺序可以使用<span class="title-ref">add_iec_phantom</span>命令的参数<span class="title-ref">sphere_starting_angle</span>来改变。
 
-![image](figures/iec_6spheres.png)
+![image](../figures/iec_6spheres.png)
 
 Examples can be found in [test015](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test015_iec_phantom_1.py) (and others).
 
@@ -9473,7 +9473,7 @@ Each LINAC head is simulated with a z-axis translation relative to the world cen
 
 > 中文：每个 LINAC 头部均通过相对于世界中心的 z 轴平移进行模拟。此转换将机器的等角点与世界中心对齐，并具有用户定义的Source轴距离（SAD）。 “translation_from_sad”函数（[test019_linac_elekta_versa.py](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test019_linac_elekta_versa.py)中的示例）可用于移动LINAC头，并相对于SAD进行平移。
 
-![image](figures/linac_versa_reference.png)
+![image](../figures/linac_versa_reference.png)
 
 The "rotation_around_user_point" function enables LINAC head rotation around either the world center (i.e., the isocenter) or a user-defined point. Axis and angle lists for each axis must be defined in a way consistent with [Rotation.from_euler](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_euler.html). An example illustrating how to use this function is available in [test019_elekta_versa.py](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test019_linac_elekta_versa.py).
 
@@ -9804,7 +9804,7 @@ This is an example of a proton beam with a spiral phantom placed in between two 
 
 > 中文：这是质子束的示例，其中螺旋模型放置在两个质子探测器之间。螺旋模型在文章 [Rit 等人沿最可能路径的过滤反投影质子CT重建](https://doi.org/10.1118/1.4789589)中使用。 GATE质子CTsimulation的完整示例可以在[此处](https://github.com/OpenGATE/opengate/blob/master/opengate/contrib/protonct/protonct.py)找到，它可以使用[protonct](https://github.com/OpenGATE/opengate/blob/master/opengate/bin/protonct.py)可执行文件运行。此simulation生成的数据可以由[PCT软件](https://github.com/RTKConsortium/PCT)处理。
 
-![image](figures/proton_ct.png)
+![image](../figures/proton_ct.png)
 
 <a id="initialization-初始化"></a>
 ## Initialization

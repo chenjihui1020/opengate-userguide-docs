@@ -2013,7 +2013,7 @@ opengate.Simulation.visu_type
 <a id="qt"></a>
 ### Qt
 
-![image](figures/visu_qt.png)
+![image](../figures/visu_qt.png)
 
 If you set <span class="title-ref">visu_type='qt'</span>, you can customize the Geant4 visualization commands with
 
@@ -2029,7 +2029,7 @@ opengate.Simulation.visu_commands
 <a id="vrml"></a>
 ### VRML
 
-![image](figures/visu_vrml.png)
+![image](../figures/visu_vrml.png)
 
 You can choose VRML visualization with `sim.visu_type = "vrml"`. Opengate uses `pyvista` for the GUI, so you need to install it with:
 
@@ -2042,7 +2042,7 @@ If you want to personalize the `pyvista` GUI, you can set `sim.visu_type = "vrml
 <a id="gdml"></a>
 ### GDML
 
-![image](figures/visu_gdml.png)
+![image](../figures/visu_gdml.png)
 
 With GDML visualization, you can only view the geometry, not the paths of the particles. It is enabled with `sim.visu_type = "gdml"`. GDML visualization needs to be enabled in Geant4 with `GEANT4_USE_GDML=ON` during the compilation, but you need to have `xerces-c` available on your computer (install it with yum, brew, or apt-get, ...).
 
@@ -2648,7 +2648,7 @@ This can help determine if the simulation converged early due to meeting the unc
 
 Like any image, the output dose map will have an origin, spacing and orientation. By default, it will consider the coordinate system of the volume it is attached to, so at the center of the image volume. The user can manually change the output origin using the option <span class="title-ref">output_origin</span> of the DoseActor. Alternatively, if the option <span class="title-ref">img_coord_system</span> is set to <span class="title-ref">True</span>, the final output origin will be automatically computed from the image the DoseActor is attached to. This option calls the function <span class="title-ref">get_origin_wrt_images_g4_position</span> to compute the origin.
 
-![image](figures/image_coord_system.png)
+![image](../figures/image_coord_system.png)
 
 Several tests depict the usage of DoseActor: test008, test009, test021, test035, etc. The following would translate and rotate the scored image:
 
@@ -2802,7 +2802,7 @@ The actor has the following outputs:
 
 The user can refer to [test087_beam_quality_actor_rbe_mMKM](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/actors/test087_beam_quality_actor_rbe_mMKM_mt.py) for an example. The test case simulates the central RBE profile (shown in the following figure) and alpha_mix profile of a quasi-monoenergetic carbon ion beam in water, using the <span class="title-ref">mMKM</span> model and z\*\_1D lookup table generated with SURVIVAL ([Manganaro et al., 2018](https://doi.org/10.1088/1361-6560/aab697)). The "reference" RBE profile was simulated using the same configurations, but better statistics (1e5 primaries). The "filter" `~.opengate.actors.doseactors.DoseActor.edep` profile is shown in arbituary unit to indicate the Bragg peak position, up to which the evaluation is conducted.
 
-![image](figures/test087-RBE_rbe_test.png)
+![image](../figures/test087-RBE_rbe_test.png)
 
 > [!NOTE]
 > This test case serves as a reference and does not prescribe specific choices or computations of lookup tables. A publication on the validation of `~.opengate.actors.doseactors.RBEActor` is planned.
@@ -3099,7 +3099,7 @@ At the end of the simulation, the list of hits can be written as a root file and
 
 The actors used to convert some <span class="title-ref">hits</span> to one <span class="title-ref">digi</span> are <span class="title-ref">DigitizerHitsAdderActor</span> and <span class="title-ref">DigitizerReadoutActor</span> (see next sections).
 
-![image](figures/digitizer_adder_readout.png)
+![image](../figures/digitizer_adder_readout.png)
 
 <a id="reference-17"></a>
 ### Reference
@@ -4724,7 +4724,7 @@ The activity image can also be made dynamic from one run to the next with `sourc
 
 Like all objects, by default, the source is located according to the coordinate system of its attached_to volume. For example, if the attached_to volume is a box, it will be the center of the box. If it is a voxelized volume (typically a CT image), it will the **center** of this image: the image own coordinate system (ITK’s origin) is not considered here. If you want to align a voxelized activity with a CT image that have the same coordinate system you should compute the correct translation. This is done by the function `opengate.image.get_translation_between_images_center`. See the contrib example `dose_rate.py`.
 
-![image](figures/image_coord_system.png)
+![image](../figures/image_coord_system.png)
 
 <a id="reference-37"></a>
 ## Reference
@@ -5019,14 +5019,14 @@ Also, several command lines tools are provided :
 phid_info ac225
 ```
 
-![image](figures/ac225_info.png)
+![image](../figures/ac225_info.png)
 
 ``` bash
 # plot time activity curve of a radionuclide. Options may by set to adapt the timing
 phid_tac
 ```
 
-![image1](figures/ac225_tac.png)
+![image1](../figures/ac225_tac.png)
 
 ``` bash
 # plot gammas lines from a radionuclide (whatever the time)
@@ -5035,7 +5035,7 @@ phid_atomic_relaxation ac225
 phid_isomeric_transition ac225
 ```
 
-![image2](figures/ac225_gammas.png)
+![image2](../figures/ac225_gammas.png)
 
 <a id="reference-41"></a>
 ## Reference
@@ -5697,7 +5697,7 @@ In the above example the Rayleigh scattering length of a turbid water is set to 
 
 Fluorescence is a 3 step process: The fluorophore is in an excited state after the absorption of an optical photon provided by an external source (laser, lamp). The life time of the excited state is of order of 1-10ns during which the fluorophore interacts with its environment and ends-up in a relaxed-excited state. The last step is the emission of a fluorescent photon which energy/wave length is smaller(larger) than the one of the excitation optical photon.
 
-![image](figures/optical_fluorescence.gif)
+![image](../figures/optical_fluorescence.gif)
 
 Gate user needs to provide four parameters/properties to define the fluorescent material: <span class="title-ref">RINDEX</span>, <span class="title-ref">WLSABSLENGTH</span>, <span class="title-ref">WLSCOMPONENT</span> and <span class="title-ref">WLSTIMECONSTANT</span>. The <span class="title-ref">WLSABSLENGTH</span> defines the fluorescence absorption length which is the average distance travelled by a photon before it is absorbed by the fluorophore. This distance could be very small but probably not set to 0 otherwise the photon will be absorbed immediately upon entering the fluorescent volume and fluorescent photon will appear only from the surface. The <span class="title-ref">WLSCOMPONENT</span> describes the emission spectrum of the fluorescent volume by giving the relative strength between different photon energies. Usually these numbers are taken from measurements (i.e. emission spectrum). The <span class="title-ref">WLSTIMECONSTANT</span> defines the time delay between the absorption and re-emission. The WLS process has an absorption spectrum and an emission spectrum. If these overlap then a WLS photon may in turn be absorpted and emitted again. If you do not want that you need to avoid such overlap. The WLS process does not distinguish between "original" photons and WLS photons:
 
@@ -5746,7 +5746,7 @@ In the case of two dielectric materials, the photon can undergo total internal r
 <a id="defining-surfaces"></a>
 ### Defining surfaces
 
-![image](figures/surface-definition.png)
+![image](../figures/surface-definition.png)
 
 The photon travels through the surface between the two volumes Volume1 and Volume2. The surface between Volume1 and Volume2 is NOT the same surface as that between Volume2 and Volume1; the surface definition is directional. When there is optical transport in both directions, two surfaces should be created.
 
@@ -5860,7 +5860,7 @@ In addition, the detector surface, called **Detector_LUT**, defines a polished s
 
 The crystal topography is obtained with atomic force microscopy (AFM). From the AFM data, the probability of reflection (1) and the reflection directions (2) are computationally determined, for incidence angles ranging from 0° to 90°. Each LUT is computed for a given surface and reflector configuration. The reflection probability in the LUT combines two cases: directly reflected photons from the crystal surface and photons that are transmitted to the reflector surface and later re-enter the crystal. The key operations of the reflection process are the following: The angle between the incident photon (Old Momentum) and the surface normal are calculated. The probability of reflection is extracted from the first LUT. A Bernoulli test determines whether the photon is reflected or transmitted. In case of reflection two angles are dcoden from the reflection direction LUT.
 
-![image](figures/flowchart_lut_model.png)
+![image](../figures/flowchart_lut_model.png)
 
 Old Momentum to New Momentum. The old momentum is the unit vector that describes the incident photon. The reflected/transmitted photon is the New Momentum described by two angles $`\phi`$, $`\theta`$.
 
@@ -5869,7 +5869,7 @@ Old Momentum to New Momentum. The old momentum is the unit vector that describes
 
 The UNIFIED model allows the user to control the radiant intensity of the surface: Specular lobe, Specular spike, Backscatter spike (enhanced on very rough surfaces) and Reflectivity (Lambertian or diffuse distribution). The sum of the four constants is constrained to unity. In that model, the micro-facet normal vectors follow a Gaussian distribution defined by sigmaalpha ($`\sigma_{\alpha}`$) given in degrees. This parameter defines the standard deviation of the Gaussian distribution of micro-facets around the average surface normal. In the case of a perfectly polished surface, the normal used by the G4BoundaryProcess is the normal to the surface.
 
-![image](figures/reflection_types-and-microfacets.png)
+![image](../figures/reflection_types-and-microfacets.png)
 
 An example of a surface definition looks like:
 
@@ -5904,7 +5904,7 @@ In case the optical photon is reflected, four kinds of reflection are possible. 
 
 LAMBERTIAN (diffuse) reflection occurs when none of the other three types of reflection happens. The probability of Lambertian reflection is thus given by one minus the sum of the other three constants.
 
-![image](figures/reflections_specular_diffuse_spread.gif)
+![image](../figures/reflections_specular_diffuse_spread.gif)
 
 When the photon is refracted, the angle of refraction is calculated from the surface normal (of the average surface for polished and of the micro facet for rough) and the refractive indices of the two media.
 
@@ -5953,7 +5953,7 @@ Method 2 can be used when a user wants to use OptiGAN in a file outside their ma
 <a id="workflow-of-optigan-module-in-gate-10"></a>
 ## Workflow of OptiGAN module in Gate 10
 
-![image](figures/optigan_working.png)
+![image](../figures/optigan_working.png)
 
 OptiGAN requires two pieces of input information: the position of gamma interaction in the crystal and the number of optical photons emitted. This information is automatically parsed from the root files when users utilize OptiGAN.
 
@@ -5977,7 +5977,7 @@ ka.filters.append(fe)
 > [!NOTE]
 > Using a kill actor still creates optical photons, but it terminates the track after the first step. This approach provides us with the required information (number of optical photons emitted) as an input for OptiGAN, while also saving tracking time by terminating the photons early.
 
-![image](figures/kill_actor.png)
+![image](../figures/kill_actor.png)
 
 The analysis of computation time gained by using OptiGAN in GATE 10 is still under investigation by the team at UC Davis.
 
@@ -6208,7 +6208,7 @@ iec_bg_source = gate_iec.add_background_source(sim, 'iec_phantom', 'iec_bg_sourc
 
 The rotation should be adapted according to your need. The order of the 6 spheres can be changed with the parameter <span class="title-ref">sphere_starting_angle</span> of the <span class="title-ref">add_iec_phantom</span> command.
 
-![image](figures/iec_6spheres.png)
+![image](../figures/iec_6spheres.png)
 
 Examples can be found in [test015](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test015_iec_phantom_1.py) (and others).
 
@@ -6266,7 +6266,7 @@ linac = versa.add_linac(sim)
 
 Each LINAC head is simulated with a z-axis translation relative to the world center. This translation aligns the machine's isocenter with the world center, with a user-defined Source-Axis Distance (SAD). The "translation_from_sad" function (example in [test019_linac_elekta_versa.py](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test019_linac_elekta_versa.py)) can be used to move the LINAC head with a translation relative to the SAD.
 
-![image](figures/linac_versa_reference.png)
+![image](../figures/linac_versa_reference.png)
 
 The "rotation_around_user_point" function enables LINAC head rotation around either the world center (i.e., the isocenter) or a user-defined point. Axis and angle lists for each axis must be defined in a way consistent with [Rotation.from_euler](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_euler.html). An example illustrating how to use this function is available in [test019_elekta_versa.py](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test019_linac_elekta_versa.py).
 
@@ -6488,7 +6488,7 @@ Ah, one last remark: Many have asked us if there will be a conversion tool to mi
 
 This is an example of a proton beam with a spiral phantom placed in between two proton detectors. The spiral phantom was used in the article [Filtered backprojection proton CT reconstruction along most likely paths by Rit et al](https://doi.org/10.1118/1.4789589). A complete example of GATE proton CT simulation can be found [here](https://github.com/OpenGATE/opengate/blob/master/opengate/contrib/protonct/protonct.py), which can be run using the [protonct](https://github.com/OpenGATE/opengate/blob/master/opengate/bin/protonct.py) executable. The data generated by this simulation can be processed by the [PCT software](https://github.com/RTKConsortium/PCT).
 
-![image](figures/proton_ct.png)
+![image](../figures/proton_ct.png)
 
 <a id="initialization"></a>
 ## Initialization

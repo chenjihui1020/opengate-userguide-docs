@@ -2012,7 +2012,7 @@ opengate.Simulation.visu_type
 <a id="qt"></a>
 ### Qt
 
-![image](figures/visu_qt.png)
+![image](../figures/visu_qt.png)
 
 如果设置<span class="title-ref">visu_type='qt'</span>，则可以使用以下命令自定义Geant4可视化命令
 
@@ -2028,7 +2028,7 @@ opengate.Simulation.visu_commands
 <a id="vrml"></a>
 ### VRML
 
-![image](figures/visu_vrml.png)
+![image](../figures/visu_vrml.png)
 
 您可以使用 `sim.visu_type = "vrml"` 选择VRML 可视化。 Opengate 使用 `pyvista` 代替 GUI，因此您需要使用以下命令安装它：
 
@@ -2041,7 +2041,7 @@ opengate.Simulation.visu_commands
 <a id="gdml"></a>
 ### GDML
 
-![image](figures/visu_gdml.png)
+![image](../figures/visu_gdml.png)
 
 通过GDML可视化，您只能查看几何形状，而不能查看粒子的路径。它通过`sim.visu_type = "gdml"`启用。在编译期间，需要在 Geant4 和 `GEANT4_USE_GDML=ON` 中启用 GDML 可视化，但您的计算机上需要有 `xerces-c`（使用 yum、brew 或 apt-get 安装，...）。
 
@@ -2647,7 +2647,7 @@ if n_effective < n_planned: print("Simulation ended early.")
 
 与任何图像一样，输出剂量图将具有原点、间距和方向。默认情况下，它将考虑其所附加的volume的坐标系，因此位于图像volume的中心。用户可以使用DoseActor的选项<span class="title-ref">output_origin</span>手动更改输出原点。或者，如果选项<span class="title-ref">img_coord_system</span>设置为<span class="title-ref">True</span>，最终输出原点将根据DoseActor所附加的图像自动计算。该选项调用函数<span class="title-ref">get_origin_wrt_images_g4_position</span>来计算原点。
 
-![image](figures/image_coord_system.png)
+![image](../figures/image_coord_system.png)
 
 几个测试描述了 DoseActor 的用法：test008、test009、test021、test035 等。以下代码将平移和旋转评分图像：
 
@@ -2801,7 +2801,7 @@ actor 具有以下输出：
 
 用户可以参考[test087_beam_quality_actor_rbe_mMKM](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/actors/test087_beam_quality_actor_rbe_mMKM_mt.py)作为示例。该测试用例使用<span class="title-ref">mMKM</span>模型和由SURVIVAL生成的z\*\_1D查找表模拟水中准单能碳离子束的中心RBE轮廓（如下图所示）和alpha_mix轮廓（[Manganaro et al., 2018](https://doi.org/10.1088/1361-6560/aab697)）。 “参考”RBE 配置文件使用相同的配置进行模拟，但统计数据更好（1e5 初选）。 “filter”`~.opengate.actors.doseactors.DoseActor.edep`轮廓以任意单位显示，以指示布拉格峰值位置，直到该位置进行评估。
 
-![image](figures/test087-RBE_rbe_test.png)
+![image](../figures/test087-RBE_rbe_test.png)
 
 > [!NOTE]
 > 该测试用例仅供参考，并不规定查找表的具体选择或计算。计划发布有关 `~.opengate.actors.doseactors.RBEActor` 验证的出版物。
@@ -3098,7 +3098,7 @@ Hits 和 Singles 与 Gate 9.X 的属性对应关系：
 
 用于将某些 <span class="title-ref">hits</span> 转换为 <span class="title-ref">digi</span> 的 actors 是 <span class="title-ref">DigitizerHitsAdderActor</span> 和 <span class="title-ref">DigitizerReadoutActor</span>（请参阅下一节）。
 
-![image](figures/digitizer_adder_readout.png)
+![image](../figures/digitizer_adder_readout.png)
 
 <a id="参考-19"></a>
 ### 参考
@@ -4703,7 +4703,7 @@ source.attached_to = 'my_volume_name'
 
 与所有对象一样，默认情况下，source 根据其 attached_to volume 的坐标系定位。例如，如果attached_tovolume是一个盒子，它将是盒子的中心。如果它是体素化的volume（通常是CT图像），它将是该图像的**中心**：此处不考虑图像自己的坐标系（ITK的原点）。如果您想要将体素化活动与具有相同坐标系的 CT 图像对齐，您应该计算正确的平移。这是由函数`opengate.image.get_translation_between_images_center`完成的。请参阅贡献示例`dose_rate.py`。
 
-![image](figures/image_coord_system.png)
+![image](../figures/image_coord_system.png)
 
 <a id="参考-39"></a>
 ## 参考
@@ -4992,14 +4992,14 @@ source.verbose = True
 phid_info ac225
 ```
 
-![image](figures/ac225_info.png)
+![image](../figures/ac225_info.png)
 
 ``` bash
 # plot time activity curve of a radionuclide. Options may by set to adapt the timing
 phid_tac
 ```
 
-![image1](figures/ac225_tac.png)
+![image1](../figures/ac225_tac.png)
 
 ``` bash
 # plot gammas lines from a radionuclide (whatever the time)
@@ -5008,7 +5008,7 @@ phid_atomic_relaxation ac225
 phid_isomeric_transition ac225
 ```
 
-![image2](figures/ac225_gammas.png)
+![image2](../figures/ac225_gammas.png)
 
 <a id="参考-43"></a>
 ## 参考
@@ -5670,7 +5670,7 @@ g_{f,b} = <\cos[\theta_{f, b}]>,
 
 荧光是一个 3 步过程：荧光团在吸收外部source（激光、灯）提供的光学光子后处于激发态。激发态的寿命约为 1-10ns，在此期间荧光团与其环境相互作用并最终处于松弛激发态。最后一步是发射能量/波长小于（大于）激发光学光子的荧光光子。
 
-![image](figures/optical_fluorescence.gif)
+![image](../figures/optical_fluorescence.gif)
 
 门用户需要提供四个参数/属性来定义荧光材料：<span class="title-ref">RINDEX</span>、<span class="title-ref">WLSABSLENGTH</span>、<span class="title-ref">WLSCOMPONENT</span>和<span class="title-ref">WLSTIMECONSTANT</span>。 <span class="title-ref">WLSABSLENGTH</span>定义了荧光吸收长度，它是光子在被荧光团吸收之前行进的平均距离。该距离可能非常小，但可能不会设置为 0，否则光子在进入荧光volume后将立即被吸收，并且荧光光子将仅从表面出现。 <span class="title-ref">WLSCOMPONENT</span> 通过给出不同光子能量之间的相对强度来描述荧光volume的发射光谱。通常这些数字取自测量结果（i.e.发射光谱）。 <span class="title-ref">WLSTIMECONSTANT</span>定义了吸收和再发射之间的时间延迟。 WLS过程具有吸收光谱和发射光谱。如果这些重叠，则WLS光子可能会被吸收并再次发射。如果您不希望这样，则需要避免这种重叠。 WLS过程不区分“原始”光子和WLS光子：
 
@@ -5719,7 +5719,7 @@ g_{f,b} = <\cos[\theta_{f, b}]>,
 <a id="定义表面"></a>
 ### 定义表面
 
-![image](figures/surface-definition.png)
+![image](../figures/surface-definition.png)
 
 光子穿过两个 volumes Volume1 和 Volume2 之间的表面。 Volume1 和 Volume2 之间的表面与 Volume2 和 Volume1 之间的表面NOT相同；表面定义是有方向的。当两个方向上都有光传输时，应创建两个表面。
 
@@ -5788,7 +5788,7 @@ $`Ra`$ 为平均粗糙度； $`\sigma`$ 粗糙度 rms 和 $`Rpv`$ 峰谷比。
 
 晶体形貌通过原子力显微镜 (AFM) 获得。根据AFM数据，通过计算确定反射概率 (1) 和反射方向 (2)，入射角范围为 0° 到 90°。每个LUT都是针对给定的表面和反射器配置计算的。 LUT中的反射概率结合了两种情况：从晶体表面直接反射的光子和传输到反射器表面然后重新进入晶体的光子。反射过程的关键操作如下： 计算入射光子（旧动量）与表面法线之间的角度。反射概率是从第一个LUT中提取的。伯努利测试确定光子是反射还是透射。在反射的情况下，两个角度从反射方向LUT开始编码。
 
-![image](figures/flowchart_lut_model.png)
+![image](../figures/flowchart_lut_model.png)
 
 旧动力到新动力。旧动量是描述入射光子的单位矢量。反射/透射光子是由两个角度 $`\phi`$、$`\theta`$ 描述的新动量。
 
@@ -5797,7 +5797,7 @@ $`Ra`$ 为平均粗糙度； $`\sigma`$ 粗糙度 rms 和 $`Rpv`$ 峰谷比。
 
 UNIFIED模型允许用户控制表面的辐射强度：镜面波瓣、镜面尖峰、反向散射尖峰（在非常粗糙的表面上增强）和反射率（朗伯分布或漫反射分布）。四个常数的总和被限制为统一。在该模型中，微面法向量遵循由 sigmaalpha ($`\sigma_{\alpha}`$) 定义的高斯分布，以度为单位。该参数定义围绕平均表面法线的微面高斯分布的标准偏差。在完美抛光表面的情况下，G4BoundaryProcess 使用的法线是表面的法线。
 
-![image](figures/reflection_types-and-microfacets.png)
+![image](../figures/reflection_types-and-microfacets.png)
 
 表面定义的示例如下：
 
@@ -5832,7 +5832,7 @@ UNIFIED模型允许用户控制表面的辐射强度：镜面波瓣、镜面尖�
 
 当其他三种类型的反射都没有发生时，就会发生LAMBERTIAN（漫反射）反射。因此，朗伯反射的概率由一减去其他三个常数之和得出。
 
-![image](figures/reflections_specular_diffuse_spread.gif)
+![image](../figures/reflections_specular_diffuse_spread.gif)
 
 当光子折射时，折射角是根据表面法线（抛光的平均表面和粗糙的微面）和两种介质的折射率计算的。
 
@@ -5881,7 +5881,7 @@ optigan = OptiGAN(root_file_path=hc.get_output_path())
 <a id="gate-10-optigan模块的工作流程"></a>
 ## Gate 10 OptiGAN模块的工作流程
 
-![image](figures/optigan_working.png)
+![image](../figures/optigan_working.png)
 
 OptiGAN需要两条输入信息：晶体中伽马相互作用的位置和发射的光学光子的数量。当用户使用OptiGAN时，会自动从根文件中解析此信息。
 
@@ -5905,7 +5905,7 @@ ka.filters.append(fe)
 > [!NOTE]
 > 使用kill actor仍然会产生光学光子，但它会在第一步后终止轨道。这种方法为我们提供了所需的信息（发射的光学光子的数量）作为OptiGAN的输入，同时还通过提前终止光子来节省跟踪时间。
 
-![image](figures/kill_actor.png)
+![image](../figures/kill_actor.png)
 
 UC Davis 团队仍在对 GATE 10 中使用 OptiGAN 所获得的计算时间进行分析。
 
@@ -6136,7 +6136,7 @@ iec_bg_source = gate_iec.add_background_source(sim, 'iec_phantom', 'iec_bg_sourc
 
 旋转应根据您的需要进行调整。 6 个球体的顺序可以使用<span class="title-ref">add_iec_phantom</span>命令的参数<span class="title-ref">sphere_starting_angle</span>来改变。
 
-![image](figures/iec_6spheres.png)
+![image](../figures/iec_6spheres.png)
 
 示例可以在 [test015](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test015_iec_phantom_1.py)（和其他）中找到。
 
@@ -6194,7 +6194,7 @@ linac = versa.add_linac(sim)
 
 每个 LINAC 头部均通过相对于世界中心的 z 轴平移进行模拟。此转换将机器的等角点与世界中心对齐，并具有用户定义的Source轴距离（SAD）。 “translation_from_sad”函数（[test019_linac_elekta_versa.py](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test019_linac_elekta_versa.py)中的示例）可用于移动LINAC头，并相对于SAD进行平移。
 
-![image](figures/linac_versa_reference.png)
+![image](../figures/linac_versa_reference.png)
 
 “rotation_around_user_point”功能允许围绕世界中心（i.e.，等中心）或用户定义点进行LINAC头部旋转。每个轴的轴和角度列表必须以与 [Rotation.from_euler](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_euler.html) 一致的方式定义。 [test019_elekta_versa.py](https://github.com/OpenGATE/opengate/blob/master/opengate/tests/src/geometry/test019_linac_elekta_versa.py) 中提供了说明如何使用此功能的示例。
 
@@ -6416,7 +6416,7 @@ singles = pet_biograph.add_digitizer(sim, pet.name, "singles.root", hits_name="H
 
 这是质子束的示例，其中螺旋模型放置在两个质子探测器之间。螺旋模型在文章 [Rit 等人沿最可能路径的过滤反投影质子CT重建](https://doi.org/10.1118/1.4789589)中使用。 GATE质子CTsimulation的完整示例可以在[此处](https://github.com/OpenGATE/opengate/blob/master/opengate/contrib/protonct/protonct.py)找到，它可以使用[protonct](https://github.com/OpenGATE/opengate/blob/master/opengate/bin/protonct.py)可执行文件运行。此simulation生成的数据可以由[PCT软件](https://github.com/RTKConsortium/PCT)处理。
 
-![image](figures/proton_ct.png)
+![image](../figures/proton_ct.png)
 
 <a id="初始化"></a>
 ## 初始化

@@ -1,6 +1,8 @@
 # OpenGATE User Guide Documents
 
-This repository contains locally generated Markdown versions of the OpenGATE user guide.
+This repository contains locally generated Markdown versions of the GATE 9 and GATE 10 user guides.
+
+## GATE 10
 
 Source:
 https://github.com/OpenGATE/opengate/tree/master/docs/source/user_guide
@@ -22,3 +24,21 @@ Source commit:
 - Original RST files are stored in `source/`.
 - Generation scripts are stored in `scripts/`.
 
+## GATE 9
+
+Online source:
+https://opengate.readthedocs.io/en/latest/visualization.html
+
+Source repository:
+https://github.com/OpenGATE/Gate/tree/develop/docs
+
+Source commit:
+`0435c61ac2637dde949f29b4370baada4ae28c30`
+
+### Documents
+
+- [English with table of contents](gate9/docs/gate9_user_guide_en.md)
+- [English-Chinese bilingual](gate9/docs/gate9_user_guide_bilingual.md)
+- [Chinese translation](gate9/docs/gate9_user_guide_zh.md)
+
+Gate 9 figures, source RST files, merge order, and generation scripts are stored under `gate9/`.
